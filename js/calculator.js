@@ -7559,6 +7559,8 @@ function openTourModal() {
 function closeTourModal() {
     const modalEl = document.getElementById('onboarding-modal');
     if (modalEl) modalEl.style.display = 'none';
+    // Skip and the cross count too, or the tour came back on every visit
+    try { localStorage.setItem('tattoo_tour_completed', 'true'); } catch (e) {}
 }
 
 function renderTourStep() {
