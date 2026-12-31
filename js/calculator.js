@@ -653,6 +653,11 @@ function initializeTheme() {
         document.body.classList.add('light-mode');
     }
 
+    // The page around the tool sends the site's theme
+    window.addEventListener('message', function(e) {
+        if (e.data && e.data.type === 'poli-theme') document.body.classList.toggle('light-mode', !!e.data.light);
+    });
+
     // Theme toggle click handler
     if (themeToggle) {
         themeToggle.addEventListener('click', function() {
